@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arunika — Island Courier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container"></div>
+<canvas id="hud"></canvas>
+
+<div id="title-screen" class="overlay">
+  <div class="card">
+    <div class="kicker">A DAWN PATROL OVER THE ISLANDS</div>
+    <h1>ARUNIKA</h1>
+    <div class="subtitle">Island Courier</div>
+    <p class="story">The sun is coming up over the lagoon and the islands are waiting for
+    their mail. Fly the little orange courier between the airstrips, thread the
+    marker rings, and bring her home in one piece. Three deliveries. One tank
+    of fuel each. No autopilot — unless you count the one in the demo.</p>
+    <div class="controls">
+      <div><b>W / S</b> throttle</div>
+      <div><b>Arrow keys</b> pitch &amp; bank</div>
+      <div><b>Mouse</b> steer gently</div>
+      <div><b>Space</b> airbrake</div>
+      <div><b>C</b> chase / cockpit camera</div>
+      <div><b>M</b> sound &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart</div>
+    </div>
+    <button id="start-btn" class="btn big">Start flying</button>
+    <p class="fine">Land softly on the strip: slow, level, lined up with the runway.
+    Rings are worth 100 each. Fuel and a gentle touchdown earn bonuses.</p>
+  </div>
+</div>
+
+<div id="briefing-screen" class="overlay" style="display:none">
+  <div class="card">
+    <div class="kicker">MISSION BRIEFING</div>
+    <h2 id="briefing-title">Mission 1 of 3</h2>
+    <p id="briefing-text" class="story"></p>
+    <p id="briefing-meta" class="meta"></p>
+    <button id="briefing-btn" class="btn big">Take off</button>
+  </div>
+</div>
+
+<div id="pause-screen" class="overlay" style="display:none">
+  <div class="card">
+    <h2>Paused</h2>
+    <p class="story">The courier holds her course while you catch your breath.</p>
+    <button id="resume-btn" class="btn big">Resume</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay" style="display:none">
+  <div class="card">
+    <h2 id="end-title">Mission Complete</h2>
+    <div id="end-lines"></div>
+    <div id="end-buttons" class="btn-row"></div>
+  </div>
+</div>
+
+<div id="debug"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/utils.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/world.js"></script>
+<script src="src/plane.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+<script>
+  window.addEventListener('load', function () { window.Arunika.Main.init(); });
+</script>
+</body>
+</html>
